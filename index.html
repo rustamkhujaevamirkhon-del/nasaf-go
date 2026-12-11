@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Telegram kanalga o'tilmoqda…</title>
+<style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#fff;color:#333}</style>
+</head><body><p>Telegram kanalga o‘tilmoqda…</p>
+<script>
+(function(){
+  var FALLBACK='https://t.me/yangi_nasafcity', done=false;
+  function go(u){ if(!done){ done=true; location.replace(u); } }
+  setTimeout(function(){ go(FALLBACK); }, 4000);
+  fetch('config.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){
+    if(c && c.api){ go(c.api+'/go'+location.search); } else { go(FALLBACK); }
+  }).catch(function(){ go(FALLBACK); });
+})();
+</script></body></html>
